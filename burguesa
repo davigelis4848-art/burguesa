@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PARA VOCÊ, BURGUESA 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #2e003e, #5e2b97, #8e44ad);
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    padding: 40px;
+}
+
+h1 {
+    font-size: 3rem;
+    text-shadow: 0 0 20px #ff99ff;
+}
+
+.texto {
+    max-width: 800px;
+    margin: 20px auto;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    background: rgba(255,255,255,0.08);
+    padding: 25px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 25px rgba(255, 0, 255, 0.4);
+}
+
+#contador {
+    font-size: 1.5rem;
+    margin-top: 20px;
+    font-weight: bold;
+    text-shadow: 0 0 15px pink;
+}
+
+.coracao {
+    position: absolute;
+    color: #ff4da6;
+    animation: subir 8s linear infinite;
+}
+
+@keyframes subir {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+.flor {
+    position: absolute;
+    animation: cair 10s linear infinite;
+}
+
+@keyframes cair {
+    0% { transform: translateY(-10vh); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+
+button {
+    margin-top: 30px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #d633ff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff66ff;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>PARA VOCÊ, BURGUESA 💜</h1>
+
+    <div class="texto">
+        <p><strong>Oii</strong> 💜 é ótimo está conhecendo você cada dia um pouco mais...</p>
+
+        <p>Fico feliz em está conhecendo você, espero que também esteja..</p>
+
+        <p>Sei q as vezes sou chato ou simplesmente pareço não me importar ou vice versa kkk mas acho q isso seja o normal de alguém que está começando agora.</p>
+
+        <p>Independente de qualquer coisa conhecer você está sendo muito divertido 💕 estou amando conversar com você...</p>
+
+        <p><strong>Com carinho, Danorte 💜</strong></p>
+    </div>
+
+    <div id="contador"></div>
+
+    <button onclick="tocarMusica()">💜 Tocar Música</button>
+</div>
+
+<!-- PLAYER YOUTUBE INVISÍVEL -->
+<div id="player" style="display:none;"></div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+// CONTADOR
+const dataFinal = new Date("2026-04-26T15:00:00");
+
+function atualizarContador() {
+    const agora = new Date();
+    const diferenca = dataFinal - agora;
+
+    if (diferenca <= 0) {
+        document.getElementById("contador").innerHTML = "💜 1 MÊS COMPLETADO 💜";
+        return;
+    }
+
+    const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+    const horas = Math.floor((diferenca / (1000 * 60 * 60)) % 24);
+    const minutos = Math.floor((diferenca / (1000 * 60)) % 60);
+    const segundos = Math.floor((diferenca / 1000) % 60);
+
+    document.getElementById("contador").innerHTML =
+        `⏳ Faltam ${dias}d ${horas}h ${minutos}m ${segundos}s para completarmos 1 mês 💜`;
+}
+setInterval(atualizarContador, 1000);
+
+// YOUTUBE PLAYER
+let player;
+function onYouTubeIframeAPIReady() {
+    player = new YT.Player('player', {
+        height: '0',
+        width: '0',
+        videoId: 'AcpKBSJGxBg',
+        playerVars: {
+            autoplay: 0,
+            controls: 0,
+            loop: 1,
+            playlist: 'AcpKBSJGxBg'
+        }
+    });
+}
+
+function tocarMusica() {
+    player.playVideo();
+}
+
+// CORAÇÕES
+setInterval(() => {
+    const coracao = document.createElement("div");
+    coracao.classList.add("coracao");
+    coracao.innerHTML = "💜";
+    coracao.style.left = Math.random() * 100 + "vw";
+    coracao.style.fontSize = Math.random() * 25 + 15 + "px";
+    document.body.appendChild(coracao);
+    setTimeout(() => coracao.remove(), 8000);
+}, 300);
+
+// FLORES
+setInterval(() => {
+    const flor = document.createElement("div");
+    flor.classList.add("flor");
+    flor.innerHTML = "🌸";
+    flor.style.left = Math.random() * 100 + "vw";
+    flor.style.fontSize = Math.random() * 25 + 15 + "px";
+    document.body.appendChild(flor);
+    setTimeout(() => flor.remove(), 10000);
+}, 500);
+
+</script>
+
+</body>
+</html>
